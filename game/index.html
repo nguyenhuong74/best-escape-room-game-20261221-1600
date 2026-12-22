@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Last Hour — an escape room</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand"><span class="gear-mark" aria-hidden="true">⚙</span>
+      <div><h1>The Clockmaker's Last Hour</h1><p>One room. Three locks. The storm is rising.</p></div>
+    </div>
+    <div class="hud">
+      <div class="stat"><span>Time</span><strong id="timer">00:00</strong></div>
+      <div class="stat"><span>Clicks</span><strong id="clicks">0</strong></div>
+      <button id="hintBtn" type="button">Hint <kbd>H</kbd></button>
+      <button id="soundBtn" type="button" aria-pressed="true">Sound on <kbd>M</kbd></button>
+      <button id="restartBtn" type="button">Restart <kbd>R</kbd></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="stageWrap">
+      <canvas id="stage" width="1280" height="720" aria-label="The clockmaker's study. Click objects to examine them."></canvas>
+      <div id="tooltip" hidden></div>
+
+      <div id="titleCard" class="overlay">
+        <div class="card">
+          <p class="eyebrow">AN ESCAPE ROOM IN ONE FRAME</p>
+          <h2>The Clockmaker's<br>Last Hour</h2>
+          <p class="story">Old Maren Voss wound every clock in the harbour — then locked her study,
+          stopped the tower clock, and vanished into the storm. You are her apprentice.
+          The tide is at the door. Find what she hid, open <strong>three locks</strong>, and get out.</p>
+          <ul class="how">
+            <li><b>Mouse</b> — click anything that catches your eye</li>
+            <li><b>← → + Enter</b> — cycle and use hotspots by keyboard</li>
+            <li><b>H</b> hint · <b>M</b> sound · <b>R</b> restart · <b>Esc</b> close</li>
+          </ul>
+          <button id="startBtn" type="button">Step into the study →</button>
+          <p class="fine">A clue is hiding in plain sight. It has been ticking — or not ticking — all along.</p>
+        </div>
+      </div>
+
+      <div id="keypadCard" class="overlay" hidden>
+        <div class="card keypad-card" role="dialog" aria-label="Safe keypad">
+          <p class="eyebrow">THE IRON SAFE</p>
+          <h2>Four brass dials</h2>
+          <div id="dialRow" aria-hidden="true"><span>·</span><span>·</span><span>·</span><span>·</span></div>
+          <p id="keypadMsg">Maren set the safe to a moment she never wanted to forget.</p>
+          <div id="keypadGrid"></div>
+          <div class="keypad-actions">
+            <button id="keypadClear" type="button">Clear</button>
+            <button id="keypadClose" type="button">Step back <kbd>Esc</kbd></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="winCard" class="overlay" hidden>
+        <div class="card">
+          <p class="eyebrow">THE DOOR SWINGS OPEN</p>
+          <h2>You escaped<br>the last hour</h2>
+          <p class="story" id="winStory">Salt air, gulls, and every clock in the harbour striking at once.</p>
+          <div class="win-stats">
+            <div><span>Time</span><strong id="winTime">—</strong></div>
+            <div><span>Clicks</span><strong id="winClicks">—</strong></div>
+            <div><span>Hints</span><strong id="winHints">—</strong></div>
+            <div><span>Rank</span><strong id="winRank">—</strong></div>
+          </div>
+          <button id="againBtn" type="button">Wind it up and play again</button>
+        </div>
+      </div>
+    </section>
+
+    <aside>
+      <section class="panel">
+        <h3>The three locks</h3>
+        <ol id="locks">
+          <li data-lock="drawer"><span class="lock-dot"></span><div><b>I · The desk drawer</b><small>A small brass lock, polished by thumbs.</small></div></li>
+          <li data-lock="safe"><span class="lock-dot"></span><div><b>II · The iron safe</b><small>Four dials. A moment, not a number.</small></div></li>
+          <li data-lock="door"><span class="lock-dot"></span><div><b>III · The harbour door</b><small>One heavy key between you and the tide.</small></div></li>
+        </ol>
+      </section>
+      <section class="panel grow">
+        <h3>Inventory <small id="invCount">empty pockets</small></h3>
+        <div id="inventory"></div>
+        <p id="selectedNote">Click an object in the room. Found things land here; click one to look closer.</p>
+      </section>
+      <section class="panel objective">
+        <h3>Right now</h3>
+        <p id="objective">Search the room. Maren hid things where only a patient eye would look.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    <div id="message" role="status" aria-live="polite">The study smells of cedar, lamp oil and rain.</div>
+    <div id="hotspotLabel">Hover the room — or press ← → to look around.</div>
+  </footer>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
